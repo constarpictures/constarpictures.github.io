@@ -211,11 +211,27 @@ nav .links:first-child a:first-child{justify-self:start}nav .links:last-child>a:
 
 @media(max-width:760px){.audio ul{flex-direction:column;align-items:flex-start}}
 
-/* Linked 2 × 2 posters for the two YouTube projects. */
-.series-grid,.series-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gutter);overflow:hidden}
-.series-grid{--gutter:clamp(2px,.24vw,5px);aspect-ratio:16/9;grid-template-rows:repeat(2,minmax(0,1fr));width:100%;margin-bottom:10px}
-.series-grid img{width:100%;height:100%;object-fit:cover;min-height:0;margin:0}
-.series-pair{grid-template-rows:minmax(0,1fr)}
-.series-pair span{position:relative;overflow:hidden}
-.series-pair img{position:absolute;height:189%;width:auto;max-width:none;left:50%;top:-21.5%;transform:translateX(-50%)}
+
+/* YouTube artwork. Use four equally sized panels on the Ukrainian channel. */
+.series-grid{aspect-ratio:16/9;display:block;width:100%;overflow:hidden;margin-bottom:10px;background:#080d13}
 .series-grid:hover{outline:1px solid #f3cd9677;outline-offset:3px}
+.series-grid img{display:block;width:100%;height:100%;margin:0;object-fit:cover}
+#moralizer .series-grid{display:grid;gap:clamp(2px,.24vw,5px);grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+.series-grid .cell{overflow:hidden;min-width:0;min-height:0;position:relative}
+.cell:nth-child(1){grid-area:2/2}
+.cell:nth-child(3){grid-area:1/1}
+.cell:nth-child(2){grid-area:1/2}
+.cell:nth-child(4){grid-area:2/1}
+.cell:nth-child(1) img{object-position:48.5% center;filter:url(#night-tone) saturate(.79)}
+.cell:nth-child(2) img{transform:scale(1.46);transform-origin:33% 33%;filter:url(#fire-tone) saturate(.85)}
+.cell:nth-child(3) img{object-position:46.4% center;filter:brightness(1.21) saturate(.85)}
+.cell:nth-child(4) img{transform:scale(1.7);transform-origin:46% 7%;filter:brightness(1.12) saturate(.73) sepia(.12)}
+.series-grid .tone-def{position:absolute;overflow:hidden;pointer-events:none}
+/* Green-screen swatch from the breakdown, clipped along the back of the chair. */
+#little-bell .wipe{position:absolute;inset:0;overflow:hidden;pointer-events:none;clip-path:polygon(0 0,45% 0,36.5% 69.5%,34.4% 72%,32.3% 75.5%,30.4% 80%,28.9% 85%,27.7% 91%,26.9% 100%,0 100%)}
+#little-bell .wipe:before{content:"";position:absolute;inset:0;background:url(/credits/bell-breakdown.jpg) 22.087% 65.67% /1250% auto no-repeat;transform:scale(1.1);transform-origin:22% center;filter:blur(4px) saturate(.95)}
+#little-bell .frame:after{content:"";position:absolute;top:-2%;bottom:-2%;left:38.89%;width:2px;background:#fff7e7;transform:skewX(-16.36deg);box-shadow:0 0 5px #10141688}
+#little-bell .frame:hover img{transform:none}
+#little-bell .frame span{z-index:1}
+#vorozhka .reel{margin-top:8px}
+#vorozhka .frame{aspect-ratio:16/9}
