@@ -235,3 +235,68 @@ nav .links:first-child a:first-child{justify-self:start}nav .links:last-child>a:
 #little-bell .frame span{z-index:1}
 #vorozhka .reel{margin-top:8px}
 #vorozhka .frame{aspect-ratio:16/9}
+
+/* The two founders share the same portrait scale and baseline. */
+.team.duo{grid-template-columns:1fr;gap:clamp(30px,3vw,60px)}
+.duo .profiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4vw}
+.duo .profile{grid-template-columns:39% minmax(0,1fr);gap:6%;align-items:stretch}
+.duo .profile>a{display:block;overflow:hidden;position:relative;min-height:25vw}
+.duo .profile img{position:absolute;inset:0;max-width:none;height:100%;object-position:50% 12%}
+.duo .profile img.taras{object-position:50% 11%;transform:scale(1.085);transform-origin:50% 20%}
+.duo .profile>div{display:flex;flex-direction:column;align-items:start;padding-block:4px}
+.duo .profile h3{font-size:clamp(29px,2.48vw,56px)}
+.duo .roles{text-wrap:balance;line-height:1.42;min-height:2.84em;margin:14px 0}
+.duo .profile p{margin-bottom:24px;font-size:clamp(16px,1.12vw,21px)}
+.duo .outline{margin-top:auto;padding:12px 22px}
+@media(max-width:1160px){
+ .duo .profiles{grid-template-columns:1fr;gap:38px}
+ .duo .profile{grid-template-columns:30% 1fr;align-items:center;gap:5%}
+ .duo .profile>a{aspect-ratio:3/4;min-height:0}
+ .duo .profile h3{font-size:clamp(30px,4vw,48px)}
+ .duo .roles{min-height:0}
+}
+@media(max-width:700px){
+ .duo .profile{grid-template-columns:1fr;gap:18px}
+ .duo .profile>a{width:100%;aspect-ratio:4/5;max-width:440px}
+ .duo .profile img{object-position:50% 0}.duo .profile img.taras{transform:scale(1.16);transform-origin:50% 12%}
+ .duo .profile h3{font-size:clamp(30px,7vw,41px)}
+ .duo .profile p{margin-bottom:18px}
+}
+.producer .portrait{object-position:48% center}
+.producer .gallery:nth-of-type(even){background:#0d1721}
+.producer .posters{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(18px,2.3vw,45px)}
+.producer .frame{aspect-ratio:16/9;display:block}
+.producer .frame span{width:clamp(35px,2.8vw,56px)}
+.producer .frame img{filter:saturate(.89)}
+.producer .project .thin{letter-spacing:.075em;margin:20px 0 10px}
+.producer .project h3{font-size:clamp(26px,2.3vw,46px)}
+.producer .project p{font-size:clamp(16px,1.15vw,21px);margin-bottom:18px}
+.producer .project .textlink{margin-top:auto;font-size:clamp(15px,1.02vw,19px)}
+.producer .project .job{color:var(--ivory);font-size:clamp(15px,1.04vw,20px);margin:0 0 6px}
+.producer .project .seriesinfo{margin-top:0}
+.producer #nightingale img{filter:saturate(.78)}
+.producer .history{background:#0d1721}
+.history h2{margin-top:18px}
+.history h3{font-size:clamp(22px,1.75vw,38px)}
+.history ol{padding:0;margin:0;list-style:none}
+.history li{display:grid;grid-template-columns:24% 1fr;gap:3%;padding:22px 0;border-bottom:1px solid var(--rule)}
+.history li:first-child{padding-top:0}
+.history time,.history .years{color:var(--gold);font-variant-numeric:tabular-nums;font-size:clamp(14px,1.12vw,21px)}
+.history li p{margin-top:6px;font-size:clamp(15px,1.1vw,20px)}
+.history .studies{padding-block:32px}
+.history .studies h3{margin-bottom:14px}
+.history .studies p{font-size:clamp(15px,1.1vw,20px)}
+@media(max-width:990px) and (min-width:701px){
+ .producer .posters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .producer #shows .posters{grid-template-columns:1fr;gap:32px}
+ .producer #shows .project{display:grid;grid-template-columns:46% 1fr;column-gap:4%;align-content:start}
+ .producer #shows .frame{grid-row:1/5}
+ .producer #shows .thin{margin-top:0}
+}
+@media(max-width:700px){
+ .producer .posters,.history,.history li{grid-template-columns:1fr}
+ .history{gap:32px}.history li{gap:8px}
+ .producer .project .thin{margin-top:16px}
+ .producer .person .portrait{aspect-ratio:1.08;object-position:50% 5%;max-width:440px}
+}
+@media(max-width:520px){.producer .person .kicker{font-size:11px;letter-spacing:.085em}.producer .person .kicker:before{display:none}}
