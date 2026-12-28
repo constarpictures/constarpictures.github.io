@@ -78,7 +78,7 @@ footer a[href^=mailto]:hover,.textlink:hover{color:var(--gold);text-decoration-c
 .jump a{color:var(--gold);padding-block:6px;border-bottom:1px solid #f3cd9677}
 .jump a:hover{color:var(--ivory)}
 .highlight .watch{margin:10px 0;justify-self:start}
-.highlight h3{font-size:clamp(30px,3.2vw,65px)}
+
 .entry .audio{margin:6px 0 0}
 .gallery{padding:clamp(45px,6vw,120px) var(--pad);border-bottom:1px solid var(--rule)}
 .gallery h2{margin:16px 0 38px}
@@ -159,13 +159,20 @@ nav .links:first-child a:first-child{justify-self:start}nav .links:last-child>a:
 .credit-row .count{color:var(--gold)}
 .more .textlink{justify-self:end;font-size:15px}
 .credit-row:hover .textlink{color:var(--gold);text-decoration-color:var(--gold)}
-.still{position:relative;aspect-ratio:1.8;overflow:hidden;background:#0e1926}
-.still img{position:absolute;width:var(--size);left:var(--x);top:var(--y)}
-.bachelor{--size:156%;--x:-54%;--y:-31%}
-.relatives{--size:140%;--x:-16%;--y:-10%}
-.unfaithful{--size:220%;--x:-86%;--y:-2%}
-.living{--size:146%;--x:-21%;--y:0}
-.find{--size:225%;--x:-28%;--y:-48%}
+/* The five landscape posters share a fixed frame at all breakpoints. */
+.still{display:block;position:relative;overflow:hidden;aspect-ratio:16/9;background:#0e1926;container-type:inline-size}
+.still img{width:100%;height:100%;object-fit:cover}
+.still.bachelor img{object-position:50% 22%}
+.still b{position:absolute;inset:auto 0 0;display:block;text-align:center;color:white;text-shadow:0 1px 5px #0009;white-space:nowrap}
+.unfaithful b{font:800 8.5cqw/1.1 Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;background:linear-gradient(transparent,#340617f0);padding:14% 0 5%}
+.living b{font:italic bold 8.2cqw/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.03em;background:linear-gradient(transparent,#470710ef);padding:9% 0 4.4%;color:#fff2d5}
+.find b{font:700 7.7cqw/1.1 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(transparent,#08162bfa);padding:12% 0 4.8%}
+#hnyliatyn .reel{margin-top:8px}
+#hnyliatyn .frame{aspect-ratio:16/9}
+#hnyliatyn .frame span{left:50%;bottom:50%;transform:translate(-50%,50%);width:clamp(42px,4.4vw,74px)}
+#hnyliatyn .clip-note{display:block;color:var(--sub);font-size:clamp(14px,1.04vw,18px);margin-top:3px}
+#editing .thin{text-wrap:balance;letter-spacing:.11em}
+#editing h3{font-size:clamp(30px,3.2vw,65px)}
 @media(prefers-reduced-motion:no-preference){
  .still img,.short-art img{transition:transform .45s ease}
  .credit-row:hover img,.short-art:hover img{transform:scale(1.04)}
@@ -183,17 +190,14 @@ nav .links:first-child a:first-child{justify-self:start}nav .links:last-child>a:
  .email{flex-direction:column}
  .reels{grid-template-columns:1fr;gap:24px}
  .credit-row{grid-template-columns:36% 1fr;gap:2px 16px;align-items:center}
- .credit-row .still{grid-row:1/4;aspect-ratio:1.8}
+ .credit-row .still{grid-row:1/4;align-self:center}
  .credit-row div{grid-row:auto;line-height:1.32}
  .credit-row .count,.credit-row .textlink{justify-self:start;font-size:14px}
  .credit-row .textlink{margin-top:6px}
  .more h4{font-size:20px;margin-bottom:4px}
 }
 @media(max-width:460px){
- .credit-row .still{aspect-ratio:1.17;align-self:center}
- .still img{width:calc(var(--size)*1.54);left:calc(var(--x)*1.54 - 27%)}
- .still.bachelor img{left:-98%}
- .credit-row{gap:2px 12px}
+ .credit-row{grid-template-columns:41% minmax(0,1fr);gap:2px 12px}
  .short .watch{font-size:15px;padding:13px 20px}
 }
 
